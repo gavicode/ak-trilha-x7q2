@@ -28,7 +28,8 @@ a{color:inherit}
 img{max-width:100%;display:block}
 button{font:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.proto{position:fixed;bottom:14px;left:14px;z-index:60;background:var(--orange);color:#120a00;font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;opacity:.92}
+.proto{background:#0d0b09;border-bottom:1px solid #2a2118;color:#a89a88;font-size:12px;text-align:center;padding:6px 16px;line-height:1.4}
+.proto b{color:var(--amber);font-weight:700}
 
 /* ===== BOOT ===== */
 #boot{position:fixed;inset:0;z-index:100;background:radial-gradient(1200px 600px at 50% 40%,#150a04,#060607 70%);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
@@ -116,7 +117,7 @@ nav .links a{color:var(--mut);text-decoration:none;transition:.15s}nav .links a:
 .speedo .g{font-size:13px;letter-spacing:.2em;color:#120a00;background:var(--amber);border-radius:6px;padding:3px 9px;margin-bottom:6px}
 .rev-btn{pointer-events:auto;background:#1a1206cc;border:1px solid #4a3a18;color:var(--amber);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px;cursor:pointer;font-family:Inter,sans-serif}
 .rev-btn:hover{box-shadow:var(--glow)}
-@media(max-width:700px){.hud{top:auto;bottom:18px;right:14px}.hud .chip:not(.live){display:none}.speedo{display:none}.proto{bottom:auto;top:64px;left:auto;right:10px;font-size:10px}.hero .slogan{font-size:15px}}
+@media(max-width:700px){.hud{top:auto;bottom:18px;right:14px}.hud .chip:not(.live){display:none}.speedo{display:none}.proto{font-size:11px}.hero .slogan{font-size:15px}}
 
 /* ===== STATS ===== */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0c0c0f,#08080a)}
@@ -320,7 +321,7 @@ nav .links{gap:18px}
   <symbol id="icYT" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></symbol>
   <symbol id="icTT" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.7-3 3.4-2.5V9.7c-3.5-.5-6.5 2.2-6.5 5.6 0 3.3 2.8 5.7 5.7 5.7 3.1 0 5.7-2.6 5.7-5.7V9a7.3 7.3 0 0 0 4.3 1.4V7.3s-1.9.1-3.2-1.5z"/></symbol>
 </defs></svg>
-<div class="proto">PROTÓTIPO · demonstração</div>
+<div class="proto" role="note"><b>Proposta de site</b> para o Alex Klinger. Este não é o site oficial.</div>
 
 <div id="boot"><div class="boot-inner">
   <div class="boot-logo">ALEX <span>KLINGER</span></div>

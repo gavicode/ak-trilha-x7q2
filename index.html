@@ -40,6 +40,18 @@ button{font:inherit}
 .boot-bar{height:4px;border-radius:999px;background:#2a1a10;overflow:hidden;margin-top:26px}
 .boot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--red));animation:bar 1.9s cubic-bezier(.6,.05,.2,1) forwards;box-shadow:var(--glow)}
 .boot-gear{margin-top:12px;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.3em;color:var(--amber);height:18px}
+.boot-stage{position:relative;height:190px;width:min(88vw,480px);margin:14px auto 0;overflow:hidden}
+#bootbike{position:absolute;left:50%;bottom:6px;width:330px;height:187px;margin-left:-165px;overflow:visible;filter:drop-shadow(0 0 10px #ff5a0f55);animation:bootride 1.5s cubic-bezier(.2,.75,.25,1) both,bootbob .32s ease-in-out 1.5s infinite}
+@keyframes bootride{0%{transform:translateX(-150%) rotate(-4deg)}70%{transform:translateX(6%) rotate(2deg)}100%{transform:none}}
+@keyframes bootbob{50%{transform:translateY(-3px) rotate(-.6deg)}}
+.boot-ground{position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(180deg,#4a2c14,#140a04);border-top:2px solid #7a4a22;border-radius:4px}
+.boot-ground::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:repeating-linear-gradient(90deg,#ff5a0f 0 18px,transparent 18px 40px);opacity:.55;animation:gmove .35s linear infinite}
+@keyframes gmove{to{background-position:-40px 0}}
+.boot-mud{position:absolute;left:calc(50% - 100px);bottom:14px;width:10px;height:10px}
+.boot-mud i{position:absolute;left:0;bottom:0;width:7px;height:7px;border-radius:50%;background:#6b3f1c;opacity:0;animation:mud .7s ease-out infinite}
+.boot-mud i:nth-child(2){animation-delay:.12s;width:5px;height:5px}.boot-mud i:nth-child(3){animation-delay:.25s;width:9px;height:9px;background:#4a2c14}
+.boot-mud i:nth-child(4){animation-delay:.37s}.boot-mud i:nth-child(5){animation-delay:.5s;width:4px;height:4px}.boot-mud i:nth-child(6){animation-delay:.6s;width:6px;height:6px;background:#8a5a2c}
+@keyframes mud{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(-110px,-14px) translateY(30px)}}
 @keyframes bar{to{width:100%}}
 @keyframes fadeUp{to{opacity:1;transform:none}}
 
@@ -47,7 +59,25 @@ button{font:inherit}
 nav{position:sticky;top:0;z-index:40;background:#070708b8;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;padding:11px 20px}
 .logo{font-family:Oswald,sans-serif;font-weight:700;font-size:21px;letter-spacing:.04em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--orange),var(--red));display:grid;place-items:center;color:#120a00;font-size:15px;transform:skewX(-8deg);box-shadow:var(--glow)}
+.logo .mark{width:46px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--orange),var(--red));display:grid;place-items:center;color:#120a00;box-shadow:var(--glow);overflow:hidden;position:relative}
+.logo .mark svg{width:40px;height:30px;animation:hop 2.6s ease-in-out infinite;overflow:visible}
+.logo:hover .mark svg{animation-duration:.9s}
+@keyframes hop{0%,55%,100%{transform:translate(0,2px) rotate(0)}70%{transform:translate(2px,-4px) rotate(-10deg)}85%{transform:translate(1px,0) rotate(-3deg)}}
+.socials{display:flex;gap:8px}
+.soc{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border:1px solid var(--line);background:var(--surf);border-radius:12px;padding:8px 14px 8px 8px;transition:.18s;color:#fff}
+.soc i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none}
+.soc i svg{width:19px;height:19px}
+.soc span{font-size:13px;font-weight:600;line-height:1.2}
+.soc small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.soc:hover{transform:translateY(-2px);border-color:var(--orange);box-shadow:var(--glow)}
+.soc.ig i{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.soc.yt i{background:#FF0000}
+.soc.tt i{background:#000;box-shadow:inset 0 0 0 1px #333}
+.navsoc{display:flex;gap:6px}
+.navsoc a{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);color:var(--steel);transition:.15s}
+.navsoc a:hover{color:#fff;border-color:var(--orange);background:#ff5a0f18}
+.navsoc svg{width:16px;height:16px}
+@media(max-width:1100px){.navsoc{display:none}}
 .logo small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:10px;letter-spacing:.16em;color:var(--mut)}
 nav .links{margin-left:auto;display:flex;gap:22px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
 nav .links a{color:var(--mut);text-decoration:none;transition:.15s}nav .links a:hover{color:var(--orange)}
@@ -204,7 +234,40 @@ section{padding:64px 0}
 footer{background:#060607;color:var(--mut);font-size:13px;padding:40px 0;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--orange)}
-footer .social{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
+footer .social{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+footer a.soc{color:#fff}footer a.soc:hover{color:#fff}
+nav .links{gap:18px}
+/* ===== HUB OFICINA (abas) ===== */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.tab{cursor:pointer;border:1.5px solid var(--line);background:var(--surf);color:var(--steel);border-radius:999px;padding:10px 18px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+.tab:hover{border-color:#5a3a1e;color:#fff}
+.tab.on{background:linear-gradient(135deg,var(--orange),var(--red));border-color:transparent;color:#120a00;box-shadow:var(--glow)}
+.tab b{font-size:11px;background:#0003;border-radius:999px;padding:1px 7px}
+.tab:not(.on) b{background:#ffffff12;color:var(--mut)}
+.panel{display:none}.panel.on{display:block;animation:fadeUp .4s both}
+.panel .lead{max-width:680px;margin:-6px auto 22px;text-align:center;color:var(--mut);font-size:14.5px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
+.sgrid .short{width:100%}
+.alsoig{margin-top:30px}
+.alsoig h4{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:17px;color:#fff;margin:0 0 14px;display:flex;align-items:center;gap:10px;font-weight:600}
+/* ===== TIKTOK ===== */
+.ttgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.ttcard{background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ttcard .tf{position:relative;aspect-ratio:9/16;background:#000;max-height:560px;width:100%}
+.ttcard iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ttcard .tcap{padding:12px 14px;font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center}
+.ttcard .tcap svg{width:16px;height:16px;flex:none;color:#fff}
+.ttph{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#111,#000);color:#fff;font-size:12px}
+.ttph svg{width:44px;height:44px;opacity:.6}
+/* ===== LUC MOTOS ===== */
+.luc{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;align-items:start}
+.luc .badge25{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1c1206,#120a04);border:1px solid #5a3a1e;border-radius:14px;padding:14px 18px;margin:16px 0}
+.luc .badge25 b{font-family:Oswald,sans-serif;font-size:40px;line-height:1;color:var(--amber)}
+.luc .badge25 span{font-size:13px;color:var(--steel);line-height:1.35}
+.luc p{color:var(--steel)}
+.lucgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.luc{grid-template-columns:1fr}}
+@media(max-width:560px){.lucgrid{grid-template-columns:1fr}}
 .legalnote{font-size:11.5px;color:#6b7078;margin-top:14px;max-width:600px}
 
 /* ===== MODAL DE VÍDEO ===== */
@@ -232,19 +295,48 @@ footer .social{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<!-- ícones reutilizáveis: logo (moto voando) + redes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logoBike" viewBox="0 0 64 48">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 30h9M3 36h8M5 24h6" stroke="#fff" stroke-width="2.4" opacity=".85"/>
+      <g transform="rotate(-16 34 28)">
+        <circle cx="19" cy="34" r="8.5" stroke="#120a00" stroke-width="3.4"/>
+        <circle cx="50" cy="34" r="8.5" stroke="#120a00" stroke-width="3.4"/>
+        <circle cx="19" cy="34" r="2" fill="#120a00"/><circle cx="50" cy="34" r="2" fill="#120a00"/>
+        <path d="M19 34l11-8h10l10 8" stroke="#120a00" stroke-width="3"/>
+        <path d="M50 34l-5-15" stroke="#fff" stroke-width="3"/>
+        <path d="M24 22l12-3 8 1-3 6H27z" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+        <path d="M14 21l12 2" stroke="#120a00" stroke-width="3"/>
+        <path d="M31 21l4-9 7 5" stroke="#120a00" stroke-width="3.4"/>
+        <circle cx="37" cy="8" r="4.6" fill="#120a00"/>
+        <path d="M37 7h5" stroke="#ffb020" stroke-width="2.2"/>
+      </g>
+    </g>
+  </symbol>
+  <symbol id="icIG" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="icYT" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></symbol>
+  <symbol id="icTT" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.7-3 3.4-2.5V9.7c-3.5-.5-6.5 2.2-6.5 5.6 0 3.3 2.8 5.7 5.7 5.7 3.1 0 5.7-2.6 5.7-5.7V9a7.3 7.3 0 0 0 4.3 1.4V7.3s-1.9.1-3.2-1.5z"/></symbol>
+</defs></svg>
 <div class="proto">PROTÓTIPO · demonstração</div>
 
 <div id="boot"><div class="boot-inner">
   <div class="boot-logo">ALEX <span>KLINGER</span></div>
   <div class="boot-sub">Honda · DCT · Off-Road</div>
+  <div class="boot-stage"><div class="boot-mud"><i></i><i></i><i></i><i></i><i></i><i></i></div><svg id="bootbike" viewBox="0 0 600 340" aria-hidden="true"></svg><div class="boot-ground"></div></div>
   <div class="boot-bar"><i></i></div>
   <div class="boot-gear" id="bootgear">DCT · N</div>
 </div></div>
 
 <nav><div class="wrap">
-  <a class="logo" href="#top"><span class="mark">AK</span><span>Alex Klinger<small>Portal Off-Road</small></span></a>
+  <a class="logo" href="#top"><span class="mark"><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#logoBike"/></svg></span><span>Alex Klinger<small>Portal Off-Road</small></span></a>
   <div class="links">
-    <a href="#videos">Vídeos</a><a href="#reels">Reels</a><a href="#moto">A Moto</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a>
+    <a href="#videos">Vídeos</a><a href="#oficina" data-tab="mec">Mecânica</a><a href="#oficina" data-tab="dicas">Dicas</a><a href="#reels">Reels</a><a href="#tiktok">TikTok</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a>
+  </div>
+  <div class="navsoc">
+    <a href="https://www.instagram.com/alex_crf1100dct/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#icIG"/></svg></a>
+    <a href="https://www.youtube.com/@alexclinger5704" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#icYT"/></svg></a>
+    <a href="https://www.tiktok.com/@alexclingergovea" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#icTT"/></svg></a>
   </div>
   <button class="btn" onclick="openD()">WhatsApp</button>
 </div></nav>
@@ -356,7 +448,7 @@ footer .social{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
   <div><b><em>17</em> anos</b><span>mecânico Honda</span></div>
   <div><b>2,2<em>mil</em></b><span>seguidores no Instagram</span></div>
   <div><b>1,05<em>mil</em></b><span>inscritos no YouTube</span></div>
-  <div><b>690<em>+</em></b><span>vídeos e posts</span></div>
+  <div><b>14,9<em>mil</em></b><span>curtidas no TikTok</span></div>
 </div>
 
 <!-- ===== VÍDEOS (YouTube) ===== -->
@@ -371,8 +463,19 @@ footer .social{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
     <div class="plist" id="plist"></div>
   </div>
 
-  <div class="subhead reveal"><h3><span class="pf yt">▶</span> Shorts mais recentes</h3><a href="https://www.youtube.com/@alexclinger5704/shorts" target="_blank" rel="noopener">Ver no YouTube →</a></div>
+  <div class="subhead reveal"><h3><span class="pf yt">▶</span> Trilha & lama</h3><a href="https://www.youtube.com/@alexclinger5704/shorts" target="_blank" rel="noopener">Ver no YouTube →</a></div>
   <div class="rail reveal" id="rail"></div>
+</div></section>
+
+<!-- ===== OFICINA: mecânica, dicas, DCT, lançamentos ===== -->
+<section id="oficina" class="alt"><div class="wrap">
+  <div class="shead reveal">
+    <div class="kick">Na bancada</div>
+    <h2>Oficina do Alex</h2>
+    <p>Não é só barro: revisão, troca de óleo, corrente, freio e o câmbio DCT explicado por quem mexe nisso todo dia.</p>
+  </div>
+  <div class="tabs reveal" role="tablist" id="tabs"></div>
+  <div id="panels"></div>
 </div></section>
 
 <!-- ===== REELS (Instagram) ===== -->
@@ -386,10 +489,40 @@ footer .social{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
   <div style="text-align:center;margin-top:24px"><a class="btn ghost" href="https://www.instagram.com/alex_crf1100dct/" target="_blank" rel="noopener">Seguir no Instagram →</a></div>
 </div></section>
 
+<!-- ===== TIKTOK ===== -->
+<section id="tiktok"><div class="wrap">
+  <div class="shead reveal">
+    <div class="kick">@alexclingergovea</div>
+    <h2>No TikTok também</h2>
+    <p>Atoleiro, rolê de fim de semana e manutenção rápida — 14,9 mil curtidas por lá. Dá o play aqui.</p>
+  </div>
+  <div class="ttgrid" id="ttgrid"></div>
+  <div style="text-align:center;margin-top:24px"><a class="btn ghost" href="https://www.tiktok.com/@alexclingergovea" target="_blank" rel="noopener">Seguir no TikTok →</a></div>
+</div></section>
+
 <section><div class="wrap"><div class="quote reveal">
   <blockquote>“Pra quem tem medo de andar de DCT na terra, no barro: <b>é muito mais fácil que a manual.</b>”</blockquote>
   <cite>— Alex Klinger, mecânico Honda há 17 anos</cite>
 </div></div></section>
+
+<!-- ===== LUC MOTOS ===== -->
+<section id="luc" class="alt"><div class="wrap">
+  <div class="luc">
+    <div class="reveal">
+      <div class="shead" style="text-align:left;margin:0">
+        <div class="kick">Onde ele trabalha</div>
+        <h2>Na oficina da Luc Motos</h2>
+      </div>
+      <div class="badge25"><b>TOP 25</b><span>A oficina da Luc Motos está entre as<br>25 melhores da rede Honda no Brasil</span></div>
+      <p>O Alex é mecânico na Luc Motos, concessionária Honda em Volta Redonda/RJ. Os posts da oficina e do pós-venda mostram o time — e o Alex — no dia a dia da bancada.</p>
+      <div class="worksat">
+        <a href="https://www.instagram.com/lucmotossul/" target="_blank" rel="noopener">@lucmotossul</a>
+        <a href="https://www.instagram.com/posvenda.lucmotos/" target="_blank" rel="noopener">@posvenda.lucmotos</a>
+      </div>
+    </div>
+    <div class="lucgrid" id="lucgrid"></div>
+  </div>
+</div></section>
 
 <!-- ===== A MOTO ===== -->
 <section id="moto" class="alt"><div class="wrap">
@@ -454,11 +587,12 @@ footer .social{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
 
 <footer><div class="wrap">
   <div>
-    <div class="logo"><span class="mark">AK</span>Alex Klinger</div>
+    <div class="logo"><span class="mark"><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#logoBike"/></svg></span>Alex Klinger</div>
     <div style="text-transform:uppercase;letter-spacing:.06em;font-size:12px;margin-top:6px">Honda · Mecânica · DCT · Off-Road</div>
     <div class="social">
-      📷 <a href="https://www.instagram.com/alex_crf1100dct/" target="_blank" rel="noopener">@alex_crf1100dct</a>
-      ▶ <a href="https://www.youtube.com/@alexclinger5704" target="_blank" rel="noopener">YouTube @alexclinger5704</a>
+      <a class="soc ig" href="https://www.instagram.com/alex_crf1100dct/" target="_blank" rel="noopener"><i><svg style="color:#fff"><use href="#icIG"/></svg></i><span>@alex_crf1100dct<small>Instagram · 2,2 mil</small></span></a>
+      <a class="soc yt" href="https://www.youtube.com/@alexclinger5704" target="_blank" rel="noopener"><i><svg style="color:#fff"><use href="#icYT"/></svg></i><span>@alexclinger5704<small>YouTube · 1,05 mil</small></span></a>
+      <a class="soc tt" href="https://www.tiktok.com/@alexclingergovea" target="_blank" rel="noopener"><i><svg style="color:#fff"><use href="#icTT"/></svg></i><span>@alexclingergovea<small>TikTok · 14,9 mil curtidas</small></span></a>
     </div>
     <div class="legalnote">Protótipo de demonstração. Vídeos e reels exibidos pelos players oficiais do YouTube e do Instagram. Dados enviados no contato são usados só pra responder (LGPD).</div>
   </div>
@@ -495,18 +629,40 @@ const LONG=[
 ];
 const SHORTS=[
   ["c3RAwe4ZQEE","Africa Twin DCT no barro!!","1,4 mil"],
-  ["sDCteXQAxhw","Africa Twin DCT nas piores estradas — nem os bambus aguentaram a chuva","1,5 mil"],
+  ["sDCteXQAxhw","Africa Twin DCT nas piores estradas — nem os bambus aguentaram a chuva","1,6 mil"],
   ["IFektFtvI-o","Rolê de hoje: Africa Twin DCT e Sahara 300 2026 na lama","1,7 mil"],
-  ["JVKizLXDXNk","Rolê de Africa Twin na terra","4 mil"],
-  ["BZMVGDN1BSM","Nova Honda XRE 300 Sahara Adventure 2027","5,4 mil"],
+  ["ZmB5GMw099c","Será que passa?? Africa Twin 1100 DCT","2,4 mil"],
+  ["Y9gPNdOBo8M","Africa Twin DCT na lama","2,3 mil"],
+  ["JVKizLXDXNk","Rolê de Africa Twin na terra","3,9 mil"],
+  ["dFhwyh-Qwz0","Passando na lama com a Africa Twin DCT 1100","1,8 mil"],
   ["ViieOdLBdPo","Lavando a Africa Twin na chuva","1,2 mil"],
-  ["PK1j82d9gg4","Off-road na Africa Twin","319"],
-  ["oh3QPxWBzfs","Revisão CB 1000 R — muitos anos parada","1,3 mil"],
-  ["FsOe45UfLr4","Lubrificação da corrente e troca de óleo — Pro Honda","1,9 mil"],
-  ["cPKZnOdvIf0","Nova XRE Sahara 300 Rally 2027","3,7 mil"],
-  ["d5XkSs9ixZI","Como desligar ABS e controle de tração da Tornado 2027","1,8 mil"],
-  ["rtILxXjCyDU","Nova CG 160 Titan 2027 vermelha","38 mil"]
+  ["wm-63ecEFHM","Rolê com a Africa Twin DCT 1100","1,4 mil"],
+  ["PK1j82d9gg4","Off-road na Africa Twin","319"]
 ];
+/* Oficina: vídeos reais separados por assunto (YouTube Shorts + reels do Instagram) */
+const HUB=[
+  {k:"mec",n:"Mecânica",ic:"🔧",lead:"O Alex na bancada: revisão completa, filtro de óleo, pastilha no torquímetro, corrente e até moto parada há anos voltando à vida.",
+   yt:[["oh3QPxWBzfs","Revisão CB 1000 R — muitos anos parada","1,3 mil"],["xNbo4kSPlKQ","Troca do filtro de óleo — CB 1000 R 2019","1,5 mil"],["-l6n6x8Jk_0","NC 750 X DCT 2026: troca do filtro de óleo do câmbio","920"],["McpUEyGnvfE","Troca de pastilha da Africa Twin, aperto no torquímetro","1,5 mil"],["N66RatUfb8c","Processo de revisão — CB 500 X","635"],["DmioB905Lbw","Limpeza da tela da bomba de óleo — CG / Bros / XRE 190","2,2 mil"],["py9W21afyMs","Corrente em estado crítico — NX 500","1,4 mil"],["MIFSRba-c8Y","Troca de óleo da Africa Twin DCT usada de verdade","953"],["-3iMs9NaGKs","Limpeza do dreno do filtro de ar — Africa Twin 1100","639"],["FsOe45UfLr4","Lubrificação da corrente e troca de óleo — Pro Honda","1,9 mil"]],
+   ig:[["reel","Dej-N4hRHRZ"],["reel","DeuuWO-JUa0"],["reel","Demc1Z2RH6S"]]},
+  {k:"dicas",n:"Dicas",ic:"💡",lead:"Dicas rápidas de quem é mecânico Honda há 17 anos: nível de óleo, freio a tambor, kit de transmissão e o que evitar na chuva.",
+   yt:[["nBuxanCMmY8","Como verificar o nível de óleo da linha CG","181 mil"],["4uTw1kZUzEA","Curiosidade: nível de óleo da linha Honda 500 cc","3,7 mil"],["4yqowb0fpIk","Regulagem do freio a tambor da linha CG","722"],["igQnSjM3ShQ","Cuidado com o kit de transmissão — CG 160 2026","1,2 mil"],["bFKXnKowM0w","Por que não deixar de lubrificar a corrente","1,2 mil"],["GOB8kxZGFag","O óleo que eu uso na corrente da Twin","1,1 mil"],["QpfBmF7veGU","Conferindo o nível de óleo da Africa Twin DCT","1,3 mil"],["d5XkSs9ixZI","Como desligar ABS e controle de tração da Tornado 2027","1,8 mil"]],
+   ig:[["reel","DeRzaxJR2Wd"],["reel","DeUcggURCD3"],["reel","DeOvPcrxN-3"]]},
+  {k:"dct",n:"Câmbio DCT",ic:"⚙️",lead:"Desmistificando o câmbio automático na trilha: o que muda em cada modo da Africa Twin DCT.",
+   yt:[["c857-Q-x6lc","Modo D: as marchas passam uma atrás da outra","1,3 mil"],["m_-ZF22rvQM","Modo S3: o mais esportivo do câmbio","528"],["GCFpgU8mNIs","Modo S2 (Sport 2) na Africa Twin","66"]],
+   ig:[["reel","Dgp2Q9vJfya"]]},
+  {k:"lanc",n:"Lançamentos Honda",ic:"🆕",lead:"As novidades Honda 2027 que chegam na concessionária, mostradas de perto pelo Alex.",
+   yt:[["BZMVGDN1BSM","Nova XRE 300 Sahara Adventure 2027","5,5 mil"],["cPKZnOdvIf0","Nova XRE Sahara 300 Rally 2027","3,6 mil"],["xVRhU6KFKws","Nova Bros 160 ABS 2027","538 mil"],["rtILxXjCyDU","Nova CG 160 Titan 2027 vermelha","38 mil"],["mDo292qN74E","Nova Titan 160 2027 azul perolizado","22 mil"],["uaDRpffMd98","Nova CG 160 Fan 2027 cinza perolizado","12,8 mil"],["kHVk7HBQ6ls","Honda XRE 190 2026","2,1 mil"]],
+   ig:[]}
+];
+const TT=[
+  ["7711323331236023558","Passando no atoleiro com a Africa Twin DCT"],
+  ["7711087718482136341","Será que passa?"],
+  ["7713671727460535553","Resultado do rolê de hoje"],
+  ["7711496760451026197","Lubrificação da corrente da Africa Twin"],
+  ["7710234784915606805","Troca de óleo da Africa Twin DCT"],
+  ["7708339830899445012","Uso do torquímetro de vareta"]
+];
+const LUC=[["reel","De1rV_3qm1S"],["reel","DfVHLnkq_oW"],["p","DdjC_yZxI7z"],["p","DfVI39Wm_lq"]];
 const IG=[
   ["reel","Dgp2Q9vJfya"],["p","DgsCMi1ju1f"],["reel","DgnlGSDJqRk"],
   ["reel","Dgm9rShJmKu"],["reel","DgpMRExJZzT"],["reel","DghgAdAJHyO"]
@@ -531,22 +687,44 @@ document.querySelectorAll('.pitem').forEach(el=>el.onclick=()=>renderPlayer(+el.
 renderPlayer(0,false);
 
 /* ===== shorts: trilho vertical, abre em modal ===== */
-document.getElementById('rail').innerHTML=SHORTS.map(s=>`<button class="short" data-id="${s[0]}" aria-label="Assistir: ${s[1]}"><img src="https://i.ytimg.com/vi/${s[0]}/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s[0]}/hqdefault.jpg'" alt="" loading="lazy"><span class="badge">Shorts</span><span class="sp">${PLAY}</span><span class="st">${s[1]}<small>${s[2]} visualizações</small></span></button>`).join('');
-document.querySelectorAll('.short').forEach(el=>el.onclick=()=>openM(el.dataset.id,true));
+const shortCard=(s,tag)=>`<button class="short" data-id="${s[0]}" aria-label="Assistir: ${s[1]}"><img src="https://i.ytimg.com/vi/${s[0]}/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s[0]}/hqdefault.jpg'" alt="" loading="lazy"><span class="badge">${tag||'Shorts'}</span><span class="sp">${PLAY}</span><span class="st">${s[1]}<small>${s[2]} visualizações</small></span></button>`;
+document.getElementById('rail').innerHTML=SHORTS.map(s=>shortCard(s)).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.short');if(b)openM(b.dataset.id,true);});
 function openM(id,vert){const m=document.getElementById('modal');m.classList.toggle('vert',!!vert);document.getElementById('mslot').innerHTML=`<iframe src="${yt(id,1)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;m.classList.add('on');}
 function closeM(){document.getElementById('modal').classList.remove('on');document.getElementById('mslot').innerHTML='';}
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeD();}});
 
 /* ===== Instagram: embed oficial, carregado só quando aparece na tela ===== */
+let igLoading=null;
+function igLib(){if(igLoading)return igLoading;igLoading=new Promise(r=>{const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=r;document.body.appendChild(s);});return igLoading;}
+const igIO=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;igIO.unobserve(e.target);const c=e.target;
+  c.innerHTML=`<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/${c.dataset.t}/${c.dataset.id}/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/${c.dataset.t}/${c.dataset.id}/" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>`;
+  igLib().then(()=>window.instgrm&&window.instgrm.Embeds.process());});},{rootMargin:'300px'});
+function mountIG(el,list,reveal){el.innerHTML=list.map(([t,id])=>`<div class="igcard${reveal?' reveal':''}" data-t="${t}" data-id="${id}"><div class="igph"><div><div class="sp"></div>Carregando ${t==='reel'?'reel':'post'} do Instagram…</div></div></div>`).join('');
+  el.querySelectorAll('.igcard').forEach(c=>igIO.observe(c));}
+mountIG(document.getElementById('igrid'),IG,true);
+mountIG(document.getElementById('lucgrid'),LUC,false);
+
+/* ===== Oficina: abas Mecânica / Dicas / DCT / Lançamentos ===== */
 (function(){
-  const g=document.getElementById('igrid');
-  g.innerHTML=IG.map(([t,id])=>`<div class="igcard reveal" data-t="${t}" data-id="${id}"><div class="igph"><div><div class="sp"></div>Carregando ${t==='reel'?'reel':'post'} do Instagram…</div></div></div>`).join('');
-  let loading=null;
-  function lib(){if(loading)return loading;loading=new Promise(r=>{const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=r;document.body.appendChild(s);});return loading;}
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const c=e.target;
-    c.innerHTML=`<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/${c.dataset.t}/${c.dataset.id}/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/${c.dataset.t}/${c.dataset.id}/" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>`;
-    lib().then(()=>window.instgrm&&window.instgrm.Embeds.process());});},{rootMargin:'300px'});
-  g.querySelectorAll('.igcard').forEach(c=>io.observe(c));
+  const tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+  tabs.innerHTML=HUB.map((h,i)=>`<button class="tab${i?'':' on'}" role="tab" data-k="${h.k}">${h.ic} ${h.n} <b>${h.yt.length+h.ig.length}</b></button>`).join('');
+  panels.innerHTML=HUB.map((h,i)=>`<div class="panel${i?'':' on'}" data-k="${h.k}"><p class="lead">${h.lead}</p><div class="sgrid">${h.yt.map(s=>shortCard(s,h.n)).join('')}</div>${h.ig.length?`<div class="alsoig"><h4><span class="pf ig">◎</span> Também no Instagram</h4><div class="igrid" data-ig="${h.k}"></div></div>`:''}</div>`).join('');
+  const mounted={};
+  function show(k){tabs.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));panels.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.k===k));
+    const h=HUB.find(x=>x.k===k);if(h&&h.ig.length&&!mounted[k]){mounted[k]=1;mountIG(panels.querySelector(`[data-ig="${k}"]`),h.ig,false);}}
+  tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)show(t.dataset.k);});
+  document.querySelectorAll('a[data-tab]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.tab)));
+  show(HUB[0].k);
+})();
+
+/* ===== TikTok: player oficial, carregado quando aparece ===== */
+(function(){
+  const g=document.getElementById('ttgrid');
+  g.innerHTML=TT.map(([id,t])=>`<div class="ttcard reveal"><div class="tf" data-id="${id}"><div class="ttph"><svg><use href="#icTT"/></svg></div></div><div class="tcap"><svg><use href="#icTT"/></svg>${t}</div></div>`).join('');
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const f=e.target;
+    f.insertAdjacentHTML('beforeend',`<iframe src="https://www.tiktok.com/player/v1/${f.dataset.id}?music_info=0&description=0&rel=0&controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&timestamp=1" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="TikTok"></iframe>`);});},{rootMargin:'300px'});
+  g.querySelectorAll('.tf').forEach(f=>io.observe(f));
 })();
 /* foto do "sobre": vídeo do Alex explicando o DCT na terra (player do YouTube) */
 (function(){const a=document.getElementById('aboutart');const id='JVKizLXDXNk';
@@ -572,7 +750,13 @@ document.getElementById('wheelF').innerHTML=wheel(440,250,true);
 /* cópia estática da moto pra seção "A moto" */
 (function(){const src=document.getElementById('bike');const b2=document.getElementById('bike2');
   b2.innerHTML=src.innerHTML.replace(/id="(g\w+|fGlow)"/g,'id="$1_2"').replace(/url\(#(g\w+|fGlow)\)/g,'url(#$1_2)').replace(/id="(wheelR|wheelF|body)"/g,'');
-  b2.querySelectorAll('path[d^="M458 126"]').forEach(p=>p.remove());})();
+  b2.querySelectorAll('path[d^="M458 126"]').forEach(p=>p.remove());
+  /* a mesma moto na tela de carregamento (com farol) */
+  document.getElementById('bootbike').innerHTML=src.innerHTML.replace(/id="(g\w+|fGlow)"/g,'id="$1_3"').replace(/url\(#(g\w+|fGlow)\)/g,'url(#$1_3)').replace(/id="(wheelR|wheelF|body)"/g,'');
+  /* favicon = logo da moto voando */
+  const fav=document.createElement('link');fav.rel='icon';fav.type='image/svg+xml';
+  fav.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A0F"/><stop offset="1" stop-color="#E11D2A"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#a)"/><g transform="translate(0 8)">'+document.getElementById('logoBike').innerHTML+'</g></svg>');
+  document.head.appendChild(fav);})();
 
 /* ================= CENA: lama, chuva, respingos ================= */
 (function(){
@@ -662,7 +846,8 @@ document.getElementById('wheelF').innerHTML=wheel(440,250,true);
 /* abertura */
 (function(){const gearEl=document.getElementById('bootgear');const seq=["DCT · N","DCT · 1","DCT · 2","DCT · 3"];let i=0;
   const t=setInterval(()=>{i++;if(i<seq.length)gearEl.textContent=seq[i];else clearInterval(t);},420);
-  const fin=()=>document.getElementById('boot').classList.add('done');addEventListener('load',()=>setTimeout(fin,1500));setTimeout(fin,2800);})();
+  const fin=()=>document.getElementById('boot').classList.add('done');const t0=performance.now();
+  addEventListener('load',()=>setTimeout(fin,Math.max(400,2300-(performance.now()-t0))));setTimeout(fin,3800);})();
 /* reveal */
 (function(){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));})();

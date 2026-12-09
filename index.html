@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Alex Klinger — Portal Off-Road | Honda · DCT · Trilha</title>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="description" content="Portal do Alex Klinger: mecânico Honda há 17 anos, piloto de trilha com a Africa Twin CRF 1100 DCT. Vídeos, reels, serviços e contato."/>
+<meta property="og:title" content="Alex Klinger — Portal Off-Road"/>
+<meta property="og:description" content="Mecânica Honda, trilha e câmbio DCT. Vídeos e reels do Alex direto no portal."/>
+<meta name="theme-color" content="#070708"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<!-- PROTÓTIPO para apresentar ao Alex. WhatsApp/cidade/fotos = a confirmar. -->
+<style>
+:root{
+  --bg:#070708;--bg2:#0b0b0d;--surf:#141418;--surf2:#1b1b21;--line:#2a2a33;
+  --orange:#FF5A0F;--orange2:#ff8a4d;--red:#E11D2A;--amber:#ffb020;--cyan:#38e1ff;
+  --ink:#f3f4f6;--mut:#9aa0a8;--steel:#c7ccd2;
+  --sh:0 1px 2px #0000006b,0 22px 50px #00000070;--glow:0 0 22px #ff5a0f55;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.04;color:#fff;font-weight:700;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.proto{position:fixed;bottom:14px;left:14px;z-index:60;background:var(--orange);color:#120a00;font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;opacity:.92}
+
+/* ===== BOOT ===== */
+#boot{position:fixed;inset:0;z-index:100;background:radial-gradient(1200px 600px at 50% 40%,#150a04,#060607 70%);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#boot.done{opacity:0;visibility:hidden}
+.boot-inner{text-align:center;width:min(90vw,560px)}
+.boot-logo{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(34px,7vw,64px);letter-spacing:.06em;color:#fff;opacity:0;transform:translateY(10px);animation:fadeUp .6s .15s forwards}
+.boot-logo span{color:var(--orange)}
+.boot-sub{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut);margin-top:4px;opacity:0;animation:fadeUp .6s .4s forwards}
+.boot-bar{height:4px;border-radius:999px;background:#2a1a10;overflow:hidden;margin-top:26px}
+.boot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--red));animation:bar 1.9s cubic-bezier(.6,.05,.2,1) forwards;box-shadow:var(--glow)}
+.boot-gear{margin-top:12px;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.3em;color:var(--amber);height:18px}
+@keyframes bar{to{width:100%}}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:40;background:#070708b8;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:11px 20px}
+.logo{font-family:Oswald,sans-serif;font-weight:700;font-size:21px;letter-spacing:.04em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--orange),var(--red));display:grid;place-items:center;color:#120a00;font-size:15px;transform:skewX(-8deg);box-shadow:var(--glow)}
+.logo small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:10px;letter-spacing:.16em;color:var(--mut)}
+nav .links{margin-left:auto;display:flex;gap:22px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+nav .links a{color:var(--mut);text-decoration:none;transition:.15s}nav .links a:hover{color:var(--orange)}
+.btn{cursor:pointer;border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:14px;background:linear-gradient(135deg,var(--orange),var(--red));color:#120a00;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.03em}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:var(--glow)}
+.btn.ghost{background:#07070899;color:var(--orange);border:1.6px solid #4a3418}
+.btn.ghost:hover{border-color:var(--orange);background:#ff5a0f14}
+@media(max-width:900px){nav .links{display:none}nav .btn{padding:10px 14px;font-size:12px}}
+
+/* ===== TICKER ===== */
+.ticker{background:linear-gradient(90deg,#1a0d05,#120709);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;position:relative}
+.ticker .tag{position:absolute;left:0;top:0;bottom:0;z-index:2;background:linear-gradient(135deg,var(--orange),var(--red));color:#120a00;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;padding:0 14px}
+.ticker .run{display:inline-block;padding:9px 0 9px 130px;font-size:12.5px;color:var(--steel);animation:scroll 40s linear infinite}
+.ticker .run b{color:var(--orange)}
+.ticker .run span{margin:0 26px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== HERO / CENA ===== */
+.hero{position:relative;height:min(92vh,780px);min-height:600px;overflow:hidden;border-bottom:1px solid var(--line);background:#050507}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bike{position:absolute;left:0;top:0;overflow:visible;transform-origin:0 0;will-change:transform;filter:drop-shadow(0 0 10px #ff5a0f40) drop-shadow(0 14px 14px #000c);pointer-events:none}
+.hero .copy{position:relative;z-index:3;padding-top:clamp(40px,8vh,90px);max-width:560px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--orange)}
+.hero h1{font-size:clamp(40px,6vw,74px);margin:14px 0 14px;text-shadow:0 4px 30px #000}
+.hero h1 span{color:var(--orange);text-shadow:0 0 28px #ff5a0f88}
+.hero .slogan{font-size:16.5px;color:var(--steel);max-width:500px;text-shadow:0 2px 10px #000}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hud{position:absolute;z-index:3;right:20px;top:20px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;font-family:Oswald,sans-serif;pointer-events:none}
+.hud .chip{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);border:1px solid #4a3a1899;border-radius:7px;padding:5px 10px;background:#0d0a0699;backdrop-filter:blur(4px)}
+.hud .chip.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:7px;box-shadow:0 0 8px var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.speedo{position:absolute;z-index:3;left:20px;bottom:18px;display:flex;align-items:flex-end;gap:14px;font-family:Oswald,sans-serif;pointer-events:none}
+.speedo .v{font-size:54px;line-height:.9;color:#fff;text-shadow:0 0 18px #ff5a0f99;font-variant-numeric:tabular-nums}
+.speedo .u{font-size:11px;letter-spacing:.2em;color:var(--mut);padding-bottom:6px}
+.speedo .g{font-size:13px;letter-spacing:.2em;color:#120a00;background:var(--amber);border-radius:6px;padding:3px 9px;margin-bottom:6px}
+.rev-btn{pointer-events:auto;background:#1a1206cc;border:1px solid #4a3a18;color:var(--amber);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px;cursor:pointer;font-family:Inter,sans-serif}
+.rev-btn:hover{box-shadow:var(--glow)}
+@media(max-width:700px){.hud{top:auto;bottom:18px;right:14px}.hud .chip:not(.live){display:none}.speedo{display:none}.proto{bottom:auto;top:64px;left:auto;right:10px;font-size:10px}.hero .slogan{font-size:15px}}
+
+/* ===== STATS ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0c0c0f,#08080a)}
+.stats div{padding:22px 18px;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:Oswald,sans-serif;font-size:clamp(26px,3.4vw,38px);color:#fff;line-height:1}
+.stats b em{font-style:normal;color:var(--orange)}
+.stats span{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* ===== SECTIONS ===== */
+section{padding:64px 0}
+.shead{max-width:720px;margin:0 auto 32px;text-align:center}
+.shead .kick{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.shead h2{font-size:clamp(28px,4vw,42px);margin:0 0 10px}
+.shead p{color:var(--mut);margin:0}
+.alt{background:repeating-linear-gradient(135deg,#ffffff03 0 2px,transparent 2px 11px),#0a0a0d;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.subhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:40px 0 16px}
+.subhead h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.subhead a{font-size:12.5px;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+.pf{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;font-size:12px;color:#fff}
+.pf.yt{background:#E11D2A}.pf.ig{background:linear-gradient(135deg,#f9a825,#e1306c,#833ab4)}
+
+/* ===== PLAYER PRINCIPAL (YouTube) ===== */
+.feature{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:var(--sh)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;cursor:pointer;border:0;padding:0;background:#000;width:100%}
+.poster img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:.3s}
+.poster:hover img{opacity:1;transform:scale(1.02)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d 0%,transparent 45%)}
+.bigplay{position:absolute;z-index:2;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--red));display:grid;place-items:center;box-shadow:0 0 0 10px #ff5a0f2e,0 0 40px #ff5a0f88;transition:.2s}
+.bigplay svg{width:30px;height:30px;margin-left:5px}
+.poster:hover .bigplay{transform:scale(1.08)}
+.ptitle{position:absolute;z-index:2;left:20px;right:20px;bottom:16px;text-align:left;color:#fff;font-family:Oswald,sans-serif;font-size:clamp(18px,2.4vw,26px);text-transform:uppercase;line-height:1.1}
+.ptitle small{display:block;font-family:Inter,sans-serif;font-size:12px;color:var(--steel);text-transform:none;margin-top:4px;letter-spacing:0}
+.plist{display:flex;flex-direction:column;gap:10px}
+.pitem{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:left;color:var(--ink);transition:.15s}
+.pitem:hover,.pitem.on{border-color:var(--orange);background:#1a120c}
+.pitem .th{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.pitem .th img{width:100%;height:100%;object-fit:cover}
+.pitem .th i{position:absolute;right:5px;bottom:5px;font-style:normal;font-size:10.5px;background:#000c;color:#fff;border-radius:4px;padding:1px 5px}
+.pitem b{font-size:13.5px;line-height:1.3;display:block}
+.pitem span{font-size:11.5px;color:var(--mut)}
+@media(max-width:900px){.feature{grid-template-columns:1fr}}
+
+/* ===== SHORTS ===== */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(160px,19vw,210px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#3a2a18 transparent}
+.short{scroll-snap-align:start;position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#111;cursor:pointer;padding:0;color:#fff;text-align:left;transition:.2s}
+.short:hover{transform:translateY(-4px);border-color:var(--orange);box-shadow:var(--glow)}
+.short img{width:100%;height:100%;object-fit:cover}
+.short::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e 0%,#0000 50%)}
+.short .sp{position:absolute;z-index:2;left:50%;top:44%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#000a;border:2px solid #fff6;display:grid;place-items:center;transition:.2s}
+.short:hover .sp{background:var(--orange);border-color:var(--orange)}
+.short .sp svg{width:18px;height:18px;margin-left:3px}
+.short .st{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;font-size:13px;font-weight:600;line-height:1.25}
+.short .st small{display:block;color:var(--steel);font-weight:500;font-size:11px;margin-top:4px}
+.short .badge{position:absolute;z-index:2;left:10px;top:10px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#E11D2A;border-radius:999px;padding:3px 8px}
+
+/* ===== INSTAGRAM ===== */
+.igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.igcard{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;min-height:200px}
+.igph{min-height:520px;display:grid;place-items:center;background:linear-gradient(150deg,#2a1406,#160a04 60%,#2a0f10);color:#fff;text-align:center;padding:24px;font-size:13px}
+.igph .sp{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;border:3px solid #ffffff33;border-top-color:var(--orange);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.igcard .instagram-media{margin:0!important;min-width:0!important;max-width:100%!important;width:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.igcard iframe{max-width:100%!important;min-width:0!important}
+@media(max-width:1000px){.igrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.igrid{grid-template-columns:1fr}}
+
+/* ===== QUOTE ===== */
+.quote{max-width:880px;margin:0 auto;text-align:center}
+.quote blockquote{margin:0;font-family:Oswald,sans-serif;font-size:clamp(22px,3vw,32px);line-height:1.25;color:#fff;text-transform:uppercase}
+.quote blockquote b{color:var(--orange)}
+.quote cite{display:block;margin-top:14px;color:var(--mut);font-style:normal;font-size:13px}
+
+/* ===== MOTO / SERVIÇOS / SOBRE ===== */
+.motopanel{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.specgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.spec{background:linear-gradient(160deg,#14141a,#0b0b0e);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.spec .lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.spec .val{font-family:Oswald,sans-serif;font-size:32px;color:#fff;line-height:1;margin-top:6px}
+.spec .val small{font-size:13px;color:var(--orange);font-family:Inter,sans-serif;font-weight:700}
+.motoart{aspect-ratio:16/11;border-radius:20px;border:1px solid var(--line);background:radial-gradient(500px 260px at 50% 70%,#ff5a0f22,transparent 70%),linear-gradient(170deg,#15151b,#09090b);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:var(--sh)}
+.motoart::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ff5a0f10 1px,transparent 1px),linear-gradient(90deg,#ff5a0f10 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(closest-side,#000,transparent)}
+.motoart svg{width:86%;position:relative}
+.motoart .tagx{position:absolute;top:14px;left:14px;font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);border:1px solid #4a3a18;border-radius:7px;padding:5px 9px;background:#1a120680}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scard{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.18s;position:relative;overflow:hidden}
+.scard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--orange),var(--red));transform:scaleY(0);transform-origin:top;transition:.2s}
+.scard:hover{transform:translateY(-4px);border-color:#44341e;box-shadow:var(--sh)}
+.scard:hover::before{transform:scaleY(1)}
+.scard .ic{width:46px;height:46px;border-radius:12px;background:#ff5a0f18;border:1px solid #44341e;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.scard h3{font-size:19px;margin:0 0 6px}
+.scard p{margin:0;font-size:13.5px;color:var(--mut)}
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;align-items:center}
+.aboutart{aspect-ratio:1/1;border-radius:20px;border:1px solid var(--line);position:relative;overflow:hidden;box-shadow:var(--sh);background:#111}
+.aboutart iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.about .role{font-size:12.5px;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
+.about h2{font-size:clamp(26px,4vw,38px);margin:0 0 14px}
+.about p{color:var(--steel);margin:0 0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{font-size:12px;background:var(--surf2);border:1px solid var(--line);color:var(--steel);padding:6px 12px;border-radius:999px}
+.worksat{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.worksat a{font-size:12.5px;color:var(--orange);font-weight:700;text-decoration:none;border:1px solid #44341e;border-radius:999px;padding:7px 13px}
+.worksat a:hover{background:#ff5a0f14;border-color:var(--orange)}
+@media(max-width:900px){.motopanel,.about{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+@media(min-width:640px) and (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+
+.final{text-align:center;max-width:720px;margin:0 auto}
+.final h2{font-size:clamp(28px,4vw,42px)}
+.final p{color:var(--mut);margin:12px 0 22px}
+footer{background:#060607;color:var(--mut);font-size:13px;padding:40px 0;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--orange)}
+footer .social{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
+.legalnote{font-size:11.5px;color:#6b7078;margin-top:14px;max-width:600px}
+
+/* ===== MODAL DE VÍDEO ===== */
+.modal{position:fixed;inset:0;z-index:90;background:#000000d9;backdrop-filter:blur(6px);display:none;place-items:center;padding:20px}
+.modal.on{display:grid}
+.modal .box{position:relative;width:min(92vw,1000px);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ff5a0f55,0 0 60px #ff5a0f44}
+.modal.vert .box{width:auto;height:min(86vh,760px);aspect-ratio:9/16;max-width:92vw}
+.modal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.modal .x{position:absolute;top:14px;right:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff44;background:#000a;color:#fff;font-size:22px;cursor:pointer}
+
+/* ===== DRAWER ===== */
+.scrim{position:fixed;inset:0;background:#000000a6;backdrop-filter:blur(2px);display:none;z-index:70}.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:-460px;width:430px;max-width:92vw;height:100%;background:var(--bg2);z-index:71;box-shadow:-20px 0 60px #000000a6;transition:right .3s;overflow-y:auto;border-left:1px solid var(--line)}
+.drawer.on{right:0}
+.dh{background:linear-gradient(135deg,var(--orange),var(--red));color:#120a00;padding:22px}
+.dh h3{color:#120a00;margin:0 0 4px}.dh p{margin:0;color:#2a1403;font-size:13px}
+.db{padding:20px}
+.fld{margin-bottom:16px}
+.fld label{font-size:12px;font-weight:700;color:var(--orange);display:block;margin-bottom:7px;text-transform:uppercase;letter-spacing:.06em}
+.fld .chips .chip{border:1.5px solid var(--line);background:var(--surf);color:var(--steel);border-radius:999px;padding:8px 13px;font-size:13px;cursor:pointer}
+.fld .chips .chip.on{background:var(--orange);color:#120a00;border-color:var(--orange);font-weight:600}
+.fld input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--surf);color:var(--ink)}
+.closeX{float:right;background:0;border:0;color:#120a00;font-size:24px;cursor:pointer;line-height:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="proto">PROTÓTIPO · demonstração</div>
+
+<div id="boot"><div class="boot-inner">
+  <div class="boot-logo">ALEX <span>KLINGER</span></div>
+  <div class="boot-sub">Honda · DCT · Off-Road</div>
+  <div class="boot-bar"><i></i></div>
+  <div class="boot-gear" id="bootgear">DCT · N</div>
+</div></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><span class="mark">AK</span><span>Alex Klinger<small>Portal Off-Road</small></span></a>
+  <div class="links">
+    <a href="#videos">Vídeos</a><a href="#reels">Reels</a><a href="#moto">A Moto</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a>
+  </div>
+  <button class="btn" onclick="openD()">WhatsApp</button>
+</div></nav>
+
+<div class="ticker"><div class="tag">⚡ No canal</div><div class="run" id="tickrun"></div></div>
+
+<!-- ===== HERO: cena animada ===== -->
+<header class="hero" id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <!-- MOTO (vetor): rodas giram no próprio eixo; corpo balança na suspensão -->
+  <svg id="bike" viewBox="0 0 600 340" aria-label="Alex pilotando a moto na lama (ilustração)">
+    <defs>
+      <linearGradient id="gTank" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a1f"/><stop offset=".55" stop-color="#E11D2A"/><stop offset="1" stop-color="#8a0e18"/></linearGradient>
+      <linearGradient id="gSuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a33"/><stop offset="1" stop-color="#121216"/></linearGradient>
+      <linearGradient id="gBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></linearGradient>
+      <filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <!-- facho do farol -->
+    <path d="M458 126 L820 40 L820 250 L458 146 Z" fill="url(#gBeam)" style="mix-blend-mode:screen"/>
+    <g id="wheelR"></g>
+    <g id="wheelF"></g>
+    <!-- balança + corrente + amortecedor -->
+    <path d="M140 244 L262 214 L266 228 L140 257 Z" fill="#3a3a44" stroke="#0d0d10" stroke-width="2"/>
+    <path d="M140 250 L264 220" stroke="#6b7078" stroke-width="2" stroke-dasharray="4 3"/>
+    <g id="body">
+      <line x1="254" y1="214" x2="286" y2="150" stroke="#ffb020" stroke-width="8" stroke-linecap="round"/>
+      <path d="M258 206 l14 -6 M262 198 l14 -6 M266 190 l14 -6 M270 182 l14 -6 M274 174 l14 -6 M278 166 l14 -6" stroke="#8a5a00" stroke-width="3"/>
+      <!-- motor -->
+      <path d="M238 172 L334 166 L350 204 L326 246 L262 246 L236 216 Z" fill="#1b1b21" stroke="#3a3a44" stroke-width="2"/>
+      <path d="M262 180 h64 M260 190 h68 M258 200 h72" stroke="#34343e" stroke-width="3"/>
+      <circle cx="292" cy="222" r="17" fill="#26262e" stroke="#ff5a0f" stroke-width="2.5"/>
+      <circle cx="292" cy="222" r="6" fill="#ff5a0f" filter="url(#fGlow)"/>
+      <!-- quadro -->
+      <path d="M264 214 L302 142 L398 116" stroke="#b9bec6" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M396 124 L346 204" stroke="#9aa0a8" stroke-width="9" stroke-linecap="round"/>
+      <!-- escape -->
+      <path d="M332 236 C300 262 250 238 226 196" stroke="#8a8f98" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M230 182 L132 150 L124 170 L222 204 Z" fill="#9aa0a8" stroke="#5c636d" stroke-width="2"/>
+      <path d="M216 186 L140 161" stroke="#e7e9ee" stroke-width="2" opacity=".6"/>
+      <ellipse cx="128" cy="160" rx="5" ry="11" fill="#ff5a0f" filter="url(#fGlow)" transform="rotate(18 128 160)"/>
+      <!-- rabeta + lanterna -->
+      <path d="M186 130 L62 112 L70 126 L196 148 Z" fill="#E11D2A" stroke="#7a0f17" stroke-width="1.5"/>
+      <path d="M66 114 L82 117 L84 124 L70 122 Z" fill="#ff2a3a" filter="url(#fGlow)"/>
+      <!-- painel lateral -->
+      <path d="M192 146 L302 140 L288 186 L214 182 Z" fill="#f3f4f6" stroke="#9aa0a8" stroke-width="1.5"/>
+      <text x="226" y="174" font-family="Oswald,sans-serif" font-weight="700" font-size="28" fill="#E11D2A" transform="skewX(-10)">AK</text>
+      <!-- banco -->
+      <path d="M180 128 L304 124 Q324 124 330 136 L194 146 Q176 140 180 128 Z" fill="#0d0d10" stroke="#2a2a33" stroke-width="1.5"/>
+      <!-- tanque / carenagem lateral -->
+      <path d="M296 138 Q330 108 398 112 L414 152 Q384 178 334 180 L298 172 Z" fill="url(#gTank)" stroke="#7a0f17" stroke-width="1.5"/>
+      <path d="M312 140 Q344 120 392 122" stroke="#ffd3b0" stroke-width="2.5" fill="none" opacity=".7"/>
+      <path d="M330 160 L400 150" stroke="#38e1ff" stroke-width="2" opacity=".85" filter="url(#fGlow)"/>
+      <text x="338" y="168" font-family="Oswald,sans-serif" font-size="13" fill="#fff" opacity=".9" transform="skewX(-10)">DCT</text>
+      <!-- garfo USD dourado -->
+      <path d="M440 250 L418 182" stroke="#1d1d22" stroke-width="15" stroke-linecap="round"/>
+      <path d="M419 186 L398 112" stroke="#ffb020" stroke-width="11" stroke-linecap="round"/>
+      <path d="M423 186 L403 116" stroke="#ffe3a0" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- para-lama dianteiro -->
+      <path d="M400 176 Q452 160 514 184 L508 194 Q452 174 404 188 Z" fill="#f3f4f6" stroke="#9aa0a8" stroke-width="1.5"/>
+      <path d="M420 178 Q456 168 500 184" stroke="#E11D2A" stroke-width="4" fill="none"/>
+      <!-- carenagem/farol -->
+      <path d="M396 104 L456 116 L464 150 L420 162 L404 140 Z" fill="#141418" stroke="#ff5a0f" stroke-width="2"/>
+      <path d="M430 126 L460 131" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" filter="url(#fGlow)" class="hl"/>
+      <path d="M432 140 L461 144" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" filter="url(#fGlow)" class="hl"/>
+      <path d="M398 102 L426 64 L446 70 L436 112 Z" fill="#38e1ff22" stroke="#38e1ff" stroke-width="1.5" opacity=".9"/>
+      <!-- guidão + protetor de mão -->
+      <path d="M380 98 L410 92" stroke="#c7ccd2" stroke-width="6" stroke-linecap="round"/>
+      <path d="M402 86 Q420 84 420 98 L406 100 Z" fill="#ff5a0f"/>
+      <!-- PILOTO -->
+      <path d="M268 128 L336 168" stroke="url(#gSuit)" stroke-width="27" stroke-linecap="round"/>
+      <path d="M336 168 L304 222" stroke="#1b1b21" stroke-width="20" stroke-linecap="round"/>
+      <path d="M334 166 L310 210" stroke="#ff5a0f" stroke-width="3" opacity=".9"/>
+      <path d="M290 212 L322 208 L330 230 L286 234 Z" fill="#e7e9ee" stroke="#6b7078" stroke-width="1.5"/>
+      <path d="M288 226 L330 224" stroke="#E11D2A" stroke-width="3"/>
+      <path d="M266 126 L338 70" stroke="url(#gSuit)" stroke-width="34" stroke-linecap="round"/>
+      <path d="M276 116 L334 72" stroke="#ff5a0f" stroke-width="4" stroke-linecap="round" opacity=".95"/>
+      <path d="M262 132 L300 104" stroke="#38e1ff" stroke-width="2" opacity=".7"/>
+      <path d="M336 74 L370 102 L398 94" stroke="#202028" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="398" cy="94" r="7" fill="#E11D2A"/>
+      <!-- capacete -->
+      <ellipse cx="350" cy="44" rx="27" ry="25" fill="#f3f4f6" stroke="#9aa0a8" stroke-width="1.5"/>
+      <path d="M326 36 Q350 18 374 30" stroke="#E11D2A" stroke-width="6" fill="none"/>
+      <path d="M324 26 L392 18 L384 32 L332 34 Z" fill="#E11D2A" stroke="#7a0f17" stroke-width="1.2"/>
+      <path d="M358 64 L394 62 L384 76 L352 72 Z" fill="#d0d3d8" stroke="#9aa0a8" stroke-width="1.2"/>
+      <rect x="356" y="38" width="26" height="15" rx="6" fill="#ffb020" stroke="#1b1b21" stroke-width="3" filter="url(#fGlow)"/>
+    </g>
+  </svg>
+
+  <div class="wrap"><div class="copy">
+    <div class="eyebrow">Honda · DCT · Trilha · Motocross</div>
+    <h1>Mecânico de moto que <span>vive no barro</span></h1>
+    <div class="slogan">17 anos de oficina Honda e muita lama nas costas. Os vídeos, os reels e a mecânica do Alex Klinger — com a Africa Twin CRF 1100 DCT.</div>
+    <div class="cta">
+      <a class="btn" href="#videos">▶ Assistir agora</a>
+      <button class="btn ghost" onclick="openD()">💬 Falar com o Alex</button>
+    </div>
+  </div></div>
+
+  <div class="hud">
+    <div class="chip live">Ao vivo · trilha</div>
+    <div class="chip">Terreno: lama</div>
+    <div class="chip">Modo G · off-road</div>
+    <button class="rev-btn" id="revbtn" onclick="ronco()">🔊 Ronco</button>
+  </div>
+  <div class="speedo"><div class="v" id="spd">0</div><div class="u">KM/H</div><div class="g" id="gear">DCT · 1</div></div>
+</header>
+
+<div class="stats">
+  <div><b><em>17</em> anos</b><span>mecânico Honda</span></div>
+  <div><b>2,2<em>mil</em></b><span>seguidores no Instagram</span></div>
+  <div><b>1,05<em>mil</em></b><span>inscritos no YouTube</span></div>
+  <div><b>690<em>+</em></b><span>vídeos e posts</span></div>
+</div>
+
+<!-- ===== VÍDEOS (YouTube) ===== -->
+<section id="videos"><div class="wrap">
+  <div class="shead reveal">
+    <div class="kick">Direto do canal</div>
+    <h2>Aperta o play</h2>
+    <p>Os rolês da Africa Twin DCT na terra, na chuva e na lama. Assista aqui mesmo, sem sair do portal.</p>
+  </div>
+  <div class="feature reveal">
+    <div class="player" id="player"></div>
+    <div class="plist" id="plist"></div>
+  </div>
+
+  <div class="subhead reveal"><h3><span class="pf yt">▶</span> Shorts mais recentes</h3><a href="https://www.youtube.com/@alexclinger5704/shorts" target="_blank" rel="noopener">Ver no YouTube →</a></div>
+  <div class="rail reveal" id="rail"></div>
+</div></section>
+
+<!-- ===== REELS (Instagram) ===== -->
+<section id="reels" class="alt"><div class="wrap">
+  <div class="shead reveal">
+    <div class="kick">@alex_crf1100dct</div>
+    <h2>Do Instagram pro portal</h2>
+    <p>Reels e fotos do dia a dia: chuva, estrada de terra e o caminho pro trabalho de Africa Twin. Dá o play aqui mesmo.</p>
+  </div>
+  <div class="igrid" id="igrid"></div>
+  <div style="text-align:center;margin-top:24px"><a class="btn ghost" href="https://www.instagram.com/alex_crf1100dct/" target="_blank" rel="noopener">Seguir no Instagram →</a></div>
+</div></section>
+
+<section><div class="wrap"><div class="quote reveal">
+  <blockquote>“Pra quem tem medo de andar de DCT na terra, no barro: <b>é muito mais fácil que a manual.</b>”</blockquote>
+  <cite>— Alex Klinger, mecânico Honda há 17 anos</cite>
+</div></div></section>
+
+<!-- ===== A MOTO ===== -->
+<section id="moto" class="alt"><div class="wrap">
+  <div class="motopanel">
+    <div class="reveal">
+      <div class="shead" style="text-align:left;margin:0 0 20px">
+        <div class="kick">A máquina</div>
+        <h2>Honda CRF 1100 DCT · Africa Twin</h2>
+        <p style="margin-top:8px">A big trail que o Alex leva pra lama todo fim de semana — e usa pra desmistificar o câmbio automático na trilha.</p>
+      </div>
+      <div class="specgrid">
+        <div class="spec"><div class="lab">Motor</div><div class="val">1.084<small> cc</small></div></div>
+        <div class="spec"><div class="lab">Câmbio</div><div class="val">DCT<small> automático</small></div></div>
+        <div class="spec"><div class="lab">Tipo</div><div class="val">BIG<small> trail</small></div></div>
+        <div class="spec"><div class="lab">Habitat</div><div class="val">LAMA<small> & terra</small></div></div>
+      </div>
+    </div>
+    <div class="motoart reveal"><span class="tagx">● Africa Twin · DCT</span><svg viewBox="0 0 600 340" id="bike2" aria-hidden="true"></svg></div>
+  </div>
+</div></section>
+
+<!-- ===== SERVIÇOS ===== -->
+<section id="servicos"><div class="wrap">
+  <div class="shead reveal">
+    <div class="kick">O que a oficina faz</div>
+    <h2>Serviços</h2>
+    <p>Da revisão de rotina à preparação completa pra trilha. Trabalho honesto e explicado — você entende o que a moto precisa.</p>
+  </div>
+  <div class="cards">
+    <div class="scard reveal"><div class="ic">🔧</div><h3>Manutenção & Revisão</h3><p>Revisão preventiva e corretiva, ajustes gerais e diagnóstico pra sua moto rodar segura.</p></div>
+    <div class="scard reveal"><div class="ic">⚙️</div><h3>Câmbio DCT</h3><p>Quem pilota DCT na lama sabe explicar: dúvidas, cuidados e manutenção do câmbio automático Honda.</p></div>
+    <div class="scard reveal"><div class="ic">🛢️</div><h3>Óleo, Corrente & Filtros</h3><p>Troca de óleo, lubrificação da corrente e filtros na medida certa pra cada moto.</p></div>
+    <div class="scard reveal"><div class="ic">🏁</div><h3>Preparação pra Trilha</h3><p>Checklist completo: pneus, freios, proteção e ajustes pra aguentar o off-road.</p></div>
+    <div class="scard reveal"><div class="ic">🛠️</div><h3>Setup de Suspensão</h3><p>Regulagem conforme peso, terreno e estilo de pilotagem — conforto e controle no barro.</p></div>
+    <div class="scard reveal"><div class="ic">🔍</div><h3>Diagnóstico & Consultoria</h3><p>Avaliação da moto e upgrades que valem a pena pro seu uso.</p></div>
+  </div>
+</div></section>
+
+<!-- ===== SOBRE ===== -->
+<section id="sobre" class="alt"><div class="wrap">
+  <div class="about">
+    <div class="aboutart reveal" id="aboutart"></div>
+    <div class="reveal">
+      <div class="role">Mecânico Honda &amp; trilheiro</div>
+      <h2>Quem é o Alex Klinger</h2>
+      <p>Há 17 anos na bancada da Honda, o Alex junta a oficina com a vivência real na trilha. Quem prepara a sua moto também encara a lama — então o ajuste vem da prática, não só da teoria.</p>
+      <p>Mecânico na <b>Luc Motos</b> (concessionária Honda, Volta Redonda/RJ), pilota uma <b>Africa Twin CRF 1100 DCT</b> e mostra no YouTube e no Instagram as trilhas, as revisões e os lançamentos da Honda.</p>
+      <div class="chips"><span>Honda</span><span>Câmbio DCT</span><span>Trilha</span><span>Motocross</span><span>Revisão</span><span>Lançamentos 2027</span></div>
+      <div class="worksat">
+        <a href="https://www.instagram.com/lucmotossul/" target="_blank" rel="noopener">@lucmotossul</a>
+        <a href="https://www.instagram.com/posvenda.lucmotos/" target="_blank" rel="noopener">@posvenda.lucmotos</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="final reveal">
+  <h2>Moto pronta pra próxima lama?</h2>
+  <p>Revisão, DCT ou preparação pra trilha — chama o Alex no WhatsApp e conta o que a sua moto precisa.</p>
+  <button class="btn" onclick="openD()">💬 Falar no WhatsApp</button>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div>
+    <div class="logo"><span class="mark">AK</span>Alex Klinger</div>
+    <div style="text-transform:uppercase;letter-spacing:.06em;font-size:12px;margin-top:6px">Honda · Mecânica · DCT · Off-Road</div>
+    <div class="social">
+      📷 <a href="https://www.instagram.com/alex_crf1100dct/" target="_blank" rel="noopener">@alex_crf1100dct</a>
+      ▶ <a href="https://www.youtube.com/@alexclinger5704" target="_blank" rel="noopener">YouTube @alexclinger5704</a>
+    </div>
+    <div class="legalnote">Protótipo de demonstração. Vídeos e reels exibidos pelos players oficiais do YouTube e do Instagram. Dados enviados no contato são usados só pra responder (LGPD).</div>
+  </div>
+  <div style="font-size:12px;text-align:right;color:#6b7078">Portal Off-Road<br>Trilha · Lama · DCT<br>© 2026</div>
+</div></footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="box"><button class="x" onclick="closeM()" aria-label="Fechar">×</button><div id="mslot"></div></div></div>
+
+<div class="scrim" id="scrim" onclick="closeD()"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><button class="closeX" onclick="closeD()">×</button><h3>Falar com o Alex</h3><p>Rápido e sem compromisso. Resposta pelo WhatsApp.</p></div>
+  <div class="db">
+    <div class="fld"><label>O que você precisa?</label><div class="chips" id="serv">
+      <div class="chip" data-v="Manutenção / revisão">Revisão</div>
+      <div class="chip" data-v="Câmbio DCT">DCT</div>
+      <div class="chip" data-v="Preparação pra trilha">Prep. trilha</div>
+      <div class="chip" data-v="Troca de óleo/corrente">Óleo/corrente</div>
+      <div class="chip" data-v="Diagnóstico / dúvida">Diagnóstico</div></div></div>
+    <div class="fld"><label>Modelo da sua moto</label><input id="moto" placeholder="Ex.: Africa Twin, Sahara 300, CG 160..."/></div>
+    <div class="fld"><label>Seu nome</label><input id="nome" placeholder="Como posso te chamar?"/></div>
+    <button class="btn" style="width:100%;justify-content:center" onclick="enviarWA()">💬 Enviar pelo WhatsApp</button>
+    <div style="font-size:11.5px;color:var(--mut);margin-top:10px">Ao enviar, você concorda com o uso dos dados apenas para o contato (LGPD).</div>
+  </div>
+</aside>
+
+<script>
+/* ================= DADOS REAIS (coletados em 08/12/2026) ================= */
+const CFG={whatsapp:"5500000000000"}; // <-- número real do Alex (DDI+DDD+número)
+const LONG=[
+  {id:"2WfLb60FHjI",t:"Rolê Africa Twin DCT na terra!!!",d:"14:47"},
+  {id:"fnVzc5Wx1QQ",t:"Roias — parte 2",d:"8:19"},
+  {id:"yuxQmzeP7kA",t:"Brap hoje foi forte — CRF 450 X",d:"1:33"},
+  {id:"QhyUo51xfjY",t:"Roias em ação",d:"1:13"}
+];
+const SHORTS=[
+  ["c3RAwe4ZQEE","Africa Twin DCT no barro!!","1,4 mil"],
+  ["sDCteXQAxhw","Africa Twin DCT nas piores estradas — nem os bambus aguentaram a chuva","1,5 mil"],
+  ["IFektFtvI-o","Rolê de hoje: Africa Twin DCT e Sahara 300 2026 na lama","1,7 mil"],
+  ["JVKizLXDXNk","Rolê de Africa Twin na terra","4 mil"],
+  ["BZMVGDN1BSM","Nova Honda XRE 300 Sahara Adventure 2027","5,4 mil"],
+  ["ViieOdLBdPo","Lavando a Africa Twin na chuva","1,2 mil"],
+  ["PK1j82d9gg4","Off-road na Africa Twin","319"],
+  ["oh3QPxWBzfs","Revisão CB 1000 R — muitos anos parada","1,3 mil"],
+  ["FsOe45UfLr4","Lubrificação da corrente e troca de óleo — Pro Honda","1,9 mil"],
+  ["cPKZnOdvIf0","Nova XRE Sahara 300 Rally 2027","3,7 mil"],
+  ["d5XkSs9ixZI","Como desligar ABS e controle de tração da Tornado 2027","1,8 mil"],
+  ["rtILxXjCyDU","Nova CG 160 Titan 2027 vermelha","38 mil"]
+];
+const IG=[
+  ["reel","Dgp2Q9vJfya"],["p","DgsCMi1ju1f"],["reel","DgnlGSDJqRk"],
+  ["reel","Dgm9rShJmKu"],["reel","DgpMRExJZzT"],["reel","DghgAdAJHyO"]
+];
+const PLAY='<svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l15 8-15 8z"/></svg>';
+const yt=(id,auto)=>`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&modestbranding=1${auto?'&autoplay=1':''}`;
+
+/* ticker com os títulos reais */
+(function(){const items=SHORTS.slice(0,7).map(s=>`<span><b>NOVO</b> · ${s[1]}</span>`).join('');document.getElementById('tickrun').innerHTML=items+items;})();
+
+/* ===== player principal: miniatura -> player embutido no clique ===== */
+let cur=0;
+function renderPlayer(i,auto){
+  cur=i;const v=LONG[i];const p=document.getElementById('player');
+  if(auto){p.innerHTML=`<iframe src="${yt(v.id,1)}" title="${v.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;}
+  else{p.innerHTML=`<button class="poster" aria-label="Assistir: ${v.t}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="bigplay">${PLAY}</span><span class="ptitle">${v.t}<small>Africa Twin CRF 1100 DCT · ${v.d}</small></span></button>`;
+    p.querySelector('.poster').onclick=()=>renderPlayer(i,true);}
+  document.querySelectorAll('.pitem').forEach((el,k)=>el.classList.toggle('on',k===i));
+}
+document.getElementById('plist').innerHTML=LONG.map((v,i)=>`<button class="pitem" data-i="${i}"><div class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><i>${v.d}</i></div><div><b>${v.t}</b><span>YouTube · ${v.d}</span></div></button>`).join('');
+document.querySelectorAll('.pitem').forEach(el=>el.onclick=()=>renderPlayer(+el.dataset.i,true));
+renderPlayer(0,false);
+
+/* ===== shorts: trilho vertical, abre em modal ===== */
+document.getElementById('rail').innerHTML=SHORTS.map(s=>`<button class="short" data-id="${s[0]}" aria-label="Assistir: ${s[1]}"><img src="https://i.ytimg.com/vi/${s[0]}/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s[0]}/hqdefault.jpg'" alt="" loading="lazy"><span class="badge">Shorts</span><span class="sp">${PLAY}</span><span class="st">${s[1]}<small>${s[2]} visualizações</small></span></button>`).join('');
+document.querySelectorAll('.short').forEach(el=>el.onclick=()=>openM(el.dataset.id,true));
+function openM(id,vert){const m=document.getElementById('modal');m.classList.toggle('vert',!!vert);document.getElementById('mslot').innerHTML=`<iframe src="${yt(id,1)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;m.classList.add('on');}
+function closeM(){document.getElementById('modal').classList.remove('on');document.getElementById('mslot').innerHTML='';}
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeD();}});
+
+/* ===== Instagram: embed oficial, carregado só quando aparece na tela ===== */
+(function(){
+  const g=document.getElementById('igrid');
+  g.innerHTML=IG.map(([t,id])=>`<div class="igcard reveal" data-t="${t}" data-id="${id}"><div class="igph"><div><div class="sp"></div>Carregando ${t==='reel'?'reel':'post'} do Instagram…</div></div></div>`).join('');
+  let loading=null;
+  function lib(){if(loading)return loading;loading=new Promise(r=>{const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=r;document.body.appendChild(s);});return loading;}
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const c=e.target;
+    c.innerHTML=`<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/${c.dataset.t}/${c.dataset.id}/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/${c.dataset.t}/${c.dataset.id}/" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>`;
+    lib().then(()=>window.instgrm&&window.instgrm.Embeds.process());});},{rootMargin:'300px'});
+  g.querySelectorAll('.igcard').forEach(c=>io.observe(c));
+})();
+/* foto do "sobre": vídeo do Alex explicando o DCT na terra (player do YouTube) */
+(function(){const a=document.getElementById('aboutart');const id='JVKizLXDXNk';
+  a.innerHTML=`<button class="poster" aria-label="Assistir"><img src="https://i.ytimg.com/vi/${id}/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'" alt="" style="object-position:center 30%"><span class="bigplay">${PLAY}</span><span class="ptitle">O Alex na terra<small>Africa Twin DCT · Shorts</small></span></button>`;
+  a.querySelector('.poster').onclick=()=>openM(id,true);})();
+
+/* ================= MOTO: rodas montadas por código (raios + cravos) ================= */
+function wheel(cx,cy,front){
+  const NS='http://www.w3.org/2000/svg';let s='';
+  s+=`<circle cx="${cx}" cy="${cy}" r="58" fill="none" stroke="#0e0e11" stroke-width="18"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="66" fill="none" stroke="#1b1b20" stroke-width="5" stroke-dasharray="7 6"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="49" fill="none" stroke="#c7ccd2" stroke-width="4"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="45.5" fill="none" stroke="#ff5a0f" stroke-width="1.6" opacity=".9" filter="url(#fGlow)"/>`;
+  for(let i=0;i<18;i++){const a=i/18*Math.PI*2,b=a+(i%2?.35:-.35);
+    s+=`<line x1="${(cx+Math.cos(b)*9).toFixed(1)}" y1="${(cy+Math.sin(b)*9).toFixed(1)}" x2="${(cx+Math.cos(a)*47).toFixed(1)}" y2="${(cy+Math.sin(a)*47).toFixed(1)}" stroke="#9aa0a8" stroke-width="1.5"/>`;}
+  if(front)s+=`<circle cx="${cx}" cy="${cy}" r="22" fill="none" stroke="#8a8f98" stroke-width="5" stroke-dasharray="4 2.5"/>`;
+  else s+=`<circle cx="${cx}" cy="${cy}" r="26" fill="none" stroke="#6b7078" stroke-width="3" stroke-dasharray="3 3"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="11" fill="#26262e" stroke="#ffb020" stroke-width="3"/>`;
+  return `<g class="spin">${s}<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="0.42s" repeatCount="indefinite"/></g>`;
+}
+document.getElementById('wheelR').innerHTML=wheel(140,250,false);
+document.getElementById('wheelF').innerHTML=wheel(440,250,true);
+/* cópia estática da moto pra seção "A moto" */
+(function(){const src=document.getElementById('bike');const b2=document.getElementById('bike2');
+  b2.innerHTML=src.innerHTML.replace(/id="(g\w+|fGlow)"/g,'id="$1_2"').replace(/url\(#(g\w+|fGlow)\)/g,'url(#$1_2)').replace(/id="(wheelR|wheelF|body)"/g,'');
+  b2.querySelectorAll('path[d^="M458 126"]').forEach(p=>p.remove());})();
+
+/* ================= CENA: lama, chuva, respingos ================= */
+(function(){
+  const hero=document.querySelector('.hero'),cv=document.getElementById('scene'),ctx=cv.getContext('2d');
+  const bike=document.getElementById('bike'),body=document.getElementById('body');
+  const spd=document.getElementById('spd'),gear=document.getElementById('gear');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,DPR=1,off=0,t=0,last=0,running=true,parts=[],rain=[],speed=320,target=320,nextBoost=3;
+  const R_CX=140,F_CX=440,BOT=316; // coordenadas da moto (viewBox) do ponto de contato das rodas
+  function resize(){DPR=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    rain=Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,l:10+Math.random()*16,v:600+Math.random()*500}));}
+  const base=()=>H*(W<700?.86:.84);
+  function gy(wx){return base()+Math.sin(wx*.0042)*14+Math.sin(wx*.011+1.3)*7+Math.sin(wx*.027+.4)*3;}
+  function hill(wx,k,a,b){return Math.sin(wx*k)*a+Math.sin(wx*k*2.3+1)*b;}
+  const PUDDLE=760;
+  function puddleAt(wx){const m=((wx%PUDDLE)+PUDDLE)%PUDDLE;return m>480&&m<640;}
+  function bikeGeom(){const bw=W<700?Math.min(W*.82,420):Math.min(Math.max(W*.36,380),600);const s=bw/600;
+    const cx=W<700?W*.5:W*.66;const left=cx-300*s;return{s,left};}
+  function emit(x,y,n,wet){for(let i=0;i<n;i++){parts.push({x,y,vx:-(120+Math.random()*420)-speed*.25,vy:-(120+Math.random()*(wet?520:380)),r:wet?1.5+Math.random()*3:1.5+Math.random()*4.5,
+    c:wet?`rgba(${120+Math.random()*60|0},${110+Math.random()*50|0},${95+Math.random()*40|0},.85)`:`rgba(${70+Math.random()*50|0},${42+Math.random()*25|0},${18+Math.random()*12|0},.95)`,life:0,ground:false});}}
+  function frame(ts){
+    if(!running){last=0;return;}
+    const dt=Math.min(.033,last?(ts-last)/1000:.016);last=ts;t+=dt;
+    nextBoost-=dt;if(nextBoost<=0){target=target>380?260+Math.random()*60:420+Math.random()*80;nextBoost=2.5+Math.random()*2.5;}
+    speed+=(target-speed)*dt*1.4;off+=speed*dt;
+    ctx.clearRect(0,0,W,H);
+    // céu
+    let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#07070c');g.addColorStop(.55,'#120a08');g.addColorStop(1,'#1d0f06');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // sol/neon atrás dos morros
+    const sg=ctx.createRadialGradient(W*.72,base()*.62,0,W*.72,base()*.62,W*.45);sg.addColorStop(0,'rgba(255,90,15,.35)');sg.addColorStop(1,'rgba(255,90,15,0)');ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+    // grade futurista no céu
+    ctx.strokeStyle='rgba(255,90,15,.06)';ctx.lineWidth=1;const gs=46,go=(off*.05)%gs;
+    for(let x=-go;x<W;x+=gs){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,base()*.7);ctx.stroke();}
+    for(let y=0;y<base()*.7;y+=gs){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    // morros longe
+    ctx.fillStyle='#120c10';ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=8){ctx.lineTo(x,base()*.68+hill(x+off*.12,.0035,30,14));}ctx.lineTo(W,H);ctx.fill();
+    ctx.strokeStyle='rgba(255,90,15,.55)';ctx.lineWidth=1.5;ctx.shadowColor='#ff5a0f';ctx.shadowBlur=12;ctx.beginPath();for(let x=0;x<=W;x+=8){const y=base()*.68+hill(x+off*.12,.0035,30,14);x?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.shadowBlur=0;
+    // linha de árvores (parallax médio)
+    ctx.fillStyle='#0b0809';ctx.beginPath();ctx.moveTo(0,H);const tb=base()*.86;
+    for(let x=-60;x<=W+60;x+=4){const wx=x+off*.35;const n=Math.sin(wx*.05)*.5+Math.sin(wx*.013)*.8+Math.sin(wx*.21)*.25;ctx.lineTo(x,tb-24-Math.max(0,n)*34-Math.abs(Math.sin(wx*.09))*10);}ctx.lineTo(W,H);ctx.fill();
+    // chão de lama
+    ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=4)ctx.lineTo(x,gy(x+off));ctx.lineTo(W,H);ctx.closePath();
+    g=ctx.createLinearGradient(0,base()-20,0,H);g.addColorStop(0,'#4a2c14');g.addColorStop(.25,'#2e1b0c');g.addColorStop(1,'#120a05');ctx.fillStyle=g;ctx.fill();
+    // borda iluminada + sulcos
+    ctx.strokeStyle='#7a4a22';ctx.lineWidth=2;ctx.beginPath();for(let x=0;x<=W;x+=4){const y=gy(x+off);x?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+    ctx.strokeStyle='rgba(20,10,4,.65)';ctx.lineWidth=2;for(let k=1;k<=3;k++){ctx.beginPath();for(let x=0;x<=W;x+=6){const y=gy(x+off)+k*12+Math.sin((x+off)*.02+k)*2;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+    // poças
+    const p0=Math.floor((off-200)/PUDDLE);for(let k=p0;k<p0+Math.ceil(W/PUDDLE)+3;k++){const wx0=k*PUDDLE+480,x0=wx0-off,x1=x0+160;if(x1<0||x0>W)continue;
+      const y=Math.max(gy(wx0),gy(wx0+80),gy(wx0+160))+3;const pg=ctx.createLinearGradient(0,y-4,0,y+10);pg.addColorStop(0,'rgba(255,140,60,.55)');pg.addColorStop(1,'rgba(60,30,12,.9)');
+      ctx.fillStyle=pg;ctx.beginPath();ctx.ellipse(x0+80,y+3,80,7,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(255,180,120,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0+30,y+2);ctx.lineTo(x0+110,y+2);ctx.stroke();}
+    // moto: posiciona pelas duas rodas no relevo
+    const {s,left}=bikeGeom();const xr=left+R_CX*s,xf=left+F_CX*s;const yr=gy(xr+off)+5*s,yf=gy(xf+off)+5*s;
+    const ang=Math.atan2(yf-yr,xf-xr);
+    bike.style.width=600*s+'px';bike.style.height=340*s+'px';
+    bike.style.transform=`translate(${xr}px,${yr}px) rotate(${ang}rad) translate(${-R_CX*s}px,${-BOT*s}px)`;
+    const bob=Math.sin(t*19)*1.6+Math.sin(t*7.3)*1.2+(gy(xr+off+30)-gy(xr+off))*.12;
+    body.setAttribute('transform',`translate(0 ${bob.toFixed(2)}) rotate(${(Math.sin(t*5)*.6).toFixed(2)} 300 200)`);
+    // sombra
+    ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse((xr+xf)/2,(yr+yf)/2+2,190*s,8*s,ang,0,Math.PI*2);ctx.fill();
+    // respingos da roda traseira (e poça = splash grande)
+    const wetR=puddleAt(xr+off),wetF=puddleAt(xf+off);
+    emit(xr-20*s,yr-6*s,Math.round((wetR?9:3)*speed/320),wetR);
+    if(wetF&&Math.random()<.6)emit(xf+10*s,yf-6*s,4,true);
+    // linhas de velocidade
+    ctx.strokeStyle='rgba(255,138,77,.25)';ctx.lineWidth=1.5;for(let i=0;i<6;i++){const yy=yr-60*s-i*26*s,len=60+((t*900+i*137)%220);const xx=xr-40*s-((t*1400+i*300)%(W*.5));ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-len,yy);ctx.stroke();}
+    // partículas
+    for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life+=dt;
+      if(!p.ground){p.vy+=1300*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const gyy=gy(p.x+off);if(p.y>gyy&&p.vy>0){p.ground=true;p.y=gyy+1;}}
+      else{p.x-=speed*dt;}
+      if(p.life>1.6||p.x<-20){parts.splice(i,1);continue;}
+      ctx.fillStyle=p.c;ctx.beginPath();if(p.ground)ctx.ellipse(p.x,p.y,p.r*1.6,p.r*.5,0,0,Math.PI*2);else ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
+    if(parts.length>700)parts.splice(0,parts.length-700);
+    // chuva
+    ctx.strokeStyle='rgba(190,205,225,.22)';ctx.lineWidth=1;ctx.beginPath();
+    for(const r of rain){r.y+=r.v*dt;r.x-=(r.v*.18+speed*.3)*dt;if(r.y>H){r.y=-20;r.x=Math.random()*W*1.2;}if(r.x<-20)r.x+=W+40;ctx.moveTo(r.x,r.y);ctx.lineTo(r.x+r.l*.22,r.y-r.l);}ctx.stroke();
+    // vinheta
+    const vg=ctx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    // HUD
+    const kmh=Math.round(speed/6.2);spd.textContent=kmh;gear.textContent='DCT · '+(kmh<45?2:kmh<60?3:4);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  resize();addEventListener('resize',resize);
+  new IntersectionObserver(es=>{es.forEach(e=>{const was=running;running=e.isIntersecting;if(running&&!was&&!reduce)requestAnimationFrame(frame);});}).observe(hero);
+  requestAnimationFrame(frame);
+})();
+
+/* abertura */
+(function(){const gearEl=document.getElementById('bootgear');const seq=["DCT · N","DCT · 1","DCT · 2","DCT · 3"];let i=0;
+  const t=setInterval(()=>{i++;if(i<seq.length)gearEl.textContent=seq[i];else clearInterval(t);},420);
+  const fin=()=>document.getElementById('boot').classList.add('done');addEventListener('load',()=>setTimeout(fin,1500));setTimeout(fin,2800);})();
+/* reveal */
+(function(){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));})();
+
+/* ronco do motor (WebAudio, só no clique) */
+function ronco(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const n=ctx.currentTime;
+  const m=ctx.createGain();m.gain.value=.0001;m.connect(ctx.destination);const o=ctx.createOscillator();o.type='sawtooth';const sb=ctx.createOscillator();sb.type='square';
+  const g=ctx.createGain();g.gain.value=.6;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=600;o.connect(g);sb.connect(g);g.connect(f);f.connect(m);
+  o.frequency.setValueAtTime(55,n);o.frequency.linearRampToValueAtTime(190,n+.7);o.frequency.linearRampToValueAtTime(120,n+1);o.frequency.linearRampToValueAtTime(240,n+1.7);o.frequency.linearRampToValueAtTime(90,n+2.3);
+  sb.frequency.setValueAtTime(42,n);sb.frequency.linearRampToValueAtTime(150,n+1.7);sb.frequency.linearRampToValueAtTime(70,n+2.3);f.frequency.linearRampToValueAtTime(1600,n+1.7);
+  m.gain.linearRampToValueAtTime(.22,n+.08);m.gain.linearRampToValueAtTime(.18,n+1.9);m.gain.linearRampToValueAtTime(.0001,n+2.5);o.start(n);sb.start(n);o.stop(n+2.5);sb.stop(n+2.5);
+  const b=document.getElementById('revbtn');b.textContent='🏍️ Vrumm!';setTimeout(()=>b.textContent='🔊 Ronco',2400);}catch(e){}}
+
+/* contato */
+const sel={serv:""};
+function openD(){document.getElementById('drawer').classList.add('on');document.getElementById('scrim').classList.add('on');}
+function closeD(){document.getElementById('drawer').classList.remove('on');document.getElementById('scrim').classList.remove('on');}
+document.querySelectorAll('#serv .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#serv .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');sel.serv=c.dataset.v;});
+function enviarWA(){const nome=document.getElementById('nome').value.trim(),moto=document.getElementById('moto').value.trim();
+  const l=["Fala, Alex! Vi o portal e queria falar contigo.",nome&&("Nome: "+nome),sel.serv&&("Serviço: "+sel.serv),moto&&("Moto: "+moto)].filter(Boolean);
+  window.open("https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(l.join("\n")),"_blank");}
+</script>
+</body>
+</html>

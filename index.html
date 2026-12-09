@@ -260,14 +260,16 @@ nav .links{gap:18px}
 .ttph{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#111,#000);color:#fff;font-size:12px}
 .ttph svg{width:44px;height:44px;opacity:.6}
 /* ===== LUC MOTOS ===== */
-.luc{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;align-items:start}
+/* o embed do Instagram quebra abaixo de ~326px de largura: as colunas precisam caber isso */
+.luc{display:grid;grid-template-columns:.9fr 2fr;gap:30px;align-items:start}
+.lucgrid .igcard{min-width:326px}
 .luc .badge25{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1c1206,#120a04);border:1px solid #5a3a1e;border-radius:14px;padding:14px 18px;margin:16px 0}
 .luc .badge25 b{font-family:Oswald,sans-serif;font-size:40px;line-height:1;color:var(--amber)}
 .luc .badge25 span{font-size:13px;color:var(--steel);line-height:1.35}
 .luc p{color:var(--steel)}
 .lucgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
-@media(max-width:900px){.luc{grid-template-columns:1fr}}
-@media(max-width:560px){.lucgrid{grid-template-columns:1fr}}
+@media(max-width:1120px){.luc{grid-template-columns:1fr}}
+@media(max-width:740px){.lucgrid{grid-template-columns:1fr}.lucgrid .igcard{min-width:0}}
 .legalnote{font-size:11.5px;color:#6b7078;margin-top:14px;max-width:600px}
 
 /* ===== MODAL DE VÍDEO ===== */
@@ -662,7 +664,8 @@ const TT=[
   ["7710234784915606805","Troca de óleo da Africa Twin DCT"],
   ["7708339830899445012","Uso do torquímetro de vareta"]
 ];
-const LUC=[["reel","De1rV_3qm1S"],["reel","DfVHLnkq_oW"],["p","DdjC_yZxI7z"],["p","DfVI39Wm_lq"]];
+/* DfVI39Wm_lq (foto da equipe) saiu: carrossel com fotos de formatos diferentes quebra o embed do Instagram */
+const LUC=[["reel","De1rV_3qm1S"],["reel","DfVHLnkq_oW"],["p","DdjC_yZxI7z"],["reel","DfcHz1vKALJ"]];
 const IG=[
   ["reel","Dgp2Q9vJfya"],["p","DgsCMi1ju1f"],["reel","DgnlGSDJqRk"],
   ["reel","Dgm9rShJmKu"],["reel","DgpMRExJZzT"],["reel","DghgAdAJHyO"]
